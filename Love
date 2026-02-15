@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For My Forever ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at center, #1a1a2e, #0f0f0f);
+    font-family: 'Georgia', serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Star background */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: url('https://i.imgur.com/8Km9tLL.png');
+    animation: moveStars 60s linear infinite;
+    opacity: 0.2;
+}
+
+@keyframes moveStars {
+    from { transform: translate(0,0); }
+    to { transform: translate(-500px,-500px); }
+}
+
+.container {
+    position: relative;
+    padding-top: 120px;
+}
+
+input {
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+#photo {
+    width: 240px;
+    border-radius: 20px;
+    margin-top: 30px;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#message {
+    width: 70%;
+    margin: 30px auto;
+    font-size: 22px;
+    min-height: 120px;
+    white-space: pre-line;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-600px); opacity: 0; }
+}
+
+/* Shake animation */
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="lockScreen">
+    <h1>Only the one who owns my heart can unlock this ❤️</h1>
+    <p>Hint: The soft name you call me.</p>
+    <input type="password" id="password" placeholder="Enter the secret">
+    <br>
+    <button onclick="unlock()">Unlock</button>
+</div>
+
+<div class="container hidden" id="surpriseScreen">
+    <img id="photo" src="YOUR_IMAGE_LINK.jpg">
+    <div id="message"></div>
+    <button onclick="replay()">Replay ❤️</button>
+</div>
+
+<audio id="music" src="YOUR_MUSIC_LINK.mp3"></audio>
+
+<script>
+const correctPassword = "REPLACE_WITH_SECRET";
+
+function unlock() {
+    const entered = document.getElementById("password");
+    if (entered.value === correctPassword) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("surpriseScreen").classList.remove("hidden");
+        document.getElementById("photo").style.opacity = "1";
+        document.getElementById("music").play();
+        createHearts();
+        typeMessage();
+    } else {
+        entered.classList.add("shake");
+        setTimeout(() => entered.classList.remove("shake"), 300);
+    }
+}
+
+const text = 
+"Door reh ke bhi tum meri sab se qareeb ho.\n\n" +
+"You are not just my fiancée… you are my sukoon.\n\n" +
+"Tum meri aadat nahi ho.\n" +
+"Tum meri choice ho.\n\n" +
+"Aaj bhi.\nKal bhi.\nHamesha.";
+
+let i = 0;
+
+function typeMessage() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeMessage, 45);
+    }
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.innerHTML = "❤";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 500);
+}
+
+function replay() {
+    document.getElementById("message").innerHTML = "";
+    i = 0;
+    typeMessage();
+}
+</script>
+
+</body>
+</html>
